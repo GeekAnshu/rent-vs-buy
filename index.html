@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rent vs Buy — Built for Digital Heroes</title>
+<style>
+  :root {
+    --ink: #1b1d22;
+    --ink-soft: #23262e;
+    --paper: #f6f3ec;
+    --rule-dark: #3a3d46;
+    --graphite-soft: #8c8f97;
+    --stamp-green: #2f6f62;
+    --stamp-green-soft: #e3ece9;
+    --stamp-rust: #b8542f;
+    --stamp-rust-soft: #f4e4da;
+    --gold: #a98344;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .font-display {
+    font-family: "Iowan Old Style", "Palatino Linotype", "URW Palladio L",
+      "Book Antiqua", Georgia, "Source Serif 4", serif;
+  }
+
+  .font-mono {
+    font-family: "IBM Plex Mono", "SF Mono", "JetBrains Mono", ui-monospace,
+      "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--stamp-rust); color: var(--paper); }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--rule-dark);
+    padding: 24px 0;
+  }
+
+  header .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--graphite-soft);
+    margin-bottom: 4px;
+  }
+
+  h1 {
+    font-size: 30px;
+    margin: 0;
+  }
+
+  .built-for-btn {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--gold);
+    border: 1px solid rgba(169, 131, 68, 0.5);
+    background: transparent;
+    padding: 10px 14px;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .built-for-btn:hover {
+    border-color: var(--gold);
+    background: rgba(169, 131, 68, 0.1);
+  }
+
+  main {
+    flex: 1;
+    padding: 44px 0 56px;
+  }
+
+  .intro {
+    font-size: 15px;
+    color: var(--graphite-soft);
+    line-height: 1.6;
+    max-width: 640px;
+    margin-bottom: 40px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 48px;
+    margin-bottom: 40px;
+  }
+
+  .col { display: flex; flex-direction: column; gap: 28px; }
+
+  .section-label {
+    font-size: 16px;
+    color: var(--gold);
+    margin: 0 0 -8px;
+  }
+
+  label.field { display: block; }
+
+  .field-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .field-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--graphite-soft);
+  }
+
+  .field-suffix {
+    font-size: 11px;
+    color: var(--graphite-soft);
+  }
+
+  .field-suffix-live {
+    font-size: 15px;
+    color: var(--paper);
+  }
+
+  input[type="text"].money {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule-dark);
+    outline: none;
+    padding: 6px 0;
+    font-size: 22px;
+    color: var(--paper);
+    transition: border-color 0.15s;
+  }
+  input[type="text"].money:focus { border-color: var(--stamp-rust); }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--rule-dark);
+    margin: 0;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--stamp-rust);
+    cursor: pointer;
+    margin-top: 0;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--stamp-rust);
+    cursor: pointer;
+  }
+
+  .divider-row {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--rule-dark);
+    padding-bottom: 36px;
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 48px;
+  }
+
+  .card {
+    border: 1px solid var(--rule-dark);
+    background: var(--ink-soft);
+    padding: 28px;
+    margin-bottom: 28px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .emi-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--graphite-soft);
+    margin-bottom: 4px;
+  }
+
+  .emi-value {
+    font-size: 38px;
+    line-height: 1;
+  }
+
+  .status-badge {
+    text-align: center;
+    padding: 8px 12px;
+    border: 1px solid;
+  }
+  .status-badge .label { font-size: 12px; letter-spacing: 0.1em; }
+  .status-badge .ratio { font-size: 11px; margin-top: 2px; }
+
+  .status-note {
+    font-size: 14px;
+    color: var(--graphite-soft);
+    line-height: 1.6;
+    max-width: 480px;
+    margin-bottom: 22px;
+  }
+
+  .bar-labels {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 12px;
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--graphite-soft);
+    margin-bottom: 6px;
+  }
+
+  .stack-bar {
+    height: 12px;
+    width: 100%;
+    display: flex;
+    border: 1px solid var(--rule-dark);
+    overflow: hidden;
+  }
+
+  .total-paid-line {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--graphite-soft);
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .total-paid-line span { color: var(--paper); }
+
+  .breakeven-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .breakeven-status {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px;
+    border: 1px solid;
+    padding: 4px 8px;
+  }
+
+  .breakeven-hint {
+    font-size: 13px;
+    color: var(--graphite-soft);
+    margin-bottom: 24px;
+  }
+
+  .chart-track {
+    position: relative;
+    height: 160px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  .chart-col {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1px;
+  }
+
+  .bar { width: 45%; transition: height 0.2s; }
+  .bar.rent { background: rgba(184, 84, 47, 0.7); }
+  .bar.buy { background: rgba(47, 111, 98, 0.7); }
+  .bar.buy.breakeven { background: var(--stamp-green); }
+
+  .breakeven-star {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .chart-axis {
+    display: flex;
+    gap: 2px;
+    margin-top: 8px;
+  }
+  .chart-axis span {
+    flex: 1;
+    text-align: center;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    color: var(--graphite-soft);
+  }
+
+  .legend {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    font-size: 12px;
+    font-family: "IBM Plex Mono", monospace;
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .legend-swatch { width: 12px; height: 12px; display: inline-block; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+  }
+  .summary-grid .stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--graphite-soft);
+    margin-bottom: 4px;
+  }
+  .summary-grid .stat-value { font-size: 17px; }
+
+  .closing-note {
+    font-size: 13px;
+    color: var(--graphite-soft);
+    line-height: 1.6;
+    max-width: 640px;
+    margin-top: 18px;
+  }
+
+  footer {
+    border-top: 1px solid var(--rule-dark);
+    padding: 24px 0;
+  }
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--graphite-soft);
+  }
+  footer a:hover { color: var(--paper); }
+  footer .author-name { color: var(--paper); }
+
+  @media (max-width: 760px) {
+    .grid-2, .divider-row, .summary-grid { grid-template-columns: 1fr; }
+    .emi-value { font-size: 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body style="min-height:100%; display:flex; flex-direction:column;">
+
+<header>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Ledger No. 01</div>
+      <h1 class="font-display">Rent vs Buy</h1>
+    </div>
+    <a class="built-for-btn" href="https://digitalheroesco.com" target="_blank" rel="noreferrer">Built for Digital Heroes</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p class="intro">
+      Enter the numbers for a property you're weighing up. This works out your EMI,
+      whether it's a comfortable stretch of your income, and — more importantly —
+      the year (if any) buying becomes cheaper than renting, once your down payment's
+      opportunity cost is accounted for.
+    </p>
+
+    <div class="grid-2">
+      <div class="col">
+        <h2 class="section-label font-display">The property &amp; loan</h2>
+
+        <label class="field">
+          <div class="field-top">
+            <span class="field-label">Property value</span>
+            <span class="field-suffix font-mono">₹</span>
+          </div>
+          <input class="money font-mono tabular" type="text" inputmode="numeric" id="propertyValue" value="80,00,000" />
+        </label>
+
+        <label class="field">
+          <div class="field-top">
+            <span class="field-label">Down payment</span>
+            <span class="field-suffix-live font-mono tabular"><span id="downPaymentPercentLabel">20</span>%</span>
+          </div>
+          <input type="range" id="downPaymentPercent" min="5" max="50" step="1" value="20" />
+        </label>
+
+        <label class="field">
+          <div class="field-top">
+            <span class="field-label">Interest rate</span>
+            <span class="field-suffix-live font-mono tabular"><span id="interestRateLabel">8.5</span>% p.a.</span>
+          </div>
+          <input type="range" id="interestRate" min="6" max="14" step="0.05" value="8.5" />
+        </label>
+
+        <label class="field">
+          <div class="field-top">
+            <span class="field-label">Loan tenure</span>
+            <span class="field-suffix-live font-mono tabular"><span id="tenureYearsLabel">20</span> yrs</span>
+          </div>
+          <input type="range" id="tenureYears" min="5" max="30" step="1" value="20" />
+        </label>
+      </div>
+
+      <div class="col">
+        <h2 class="section-label font-display">Income &amp; the alternative — renting</h2>
+
+        <label class="field">
+          <div class="field-top">
+            <span class="field-label">Monthly income (take-home)</span>
+            <span class="field-suffix font-mono">₹</span>
+          </div>
+          <input class="money font-mono tabular" type="text" inputmode="numeric" id="monthlyIncome" value="1,50,000" />
+        </label>
+
+        <label class="field">
+          <div class="field-top">
+            <span class="field-label">Existing EMIs / obligations</span>
+            <span class="field-suffix font-mono">₹ / month</span>
+          </div>
+          <input class="money font-mono tabular" type="text" inputmode="numeric" id="existingEMIs" value="0" />
+        </label>
+
+        <label class="field">
+          <div class="field-top">
+            <span class="field-label">Comparable monthly rent</span>
+            <span class="field-suffix font-mono">₹</span>
+          </div>
+          <input class="money font-mono tabular" type="text" inputmode="numeric" id="monthlyRent" value="35,000" />
+        </label>
+
+        <label class="field">
+          <div class="field-top">
+            <span class="field-label">Annual rent growth</span>
+            <span class="field-suffix-live font-mono tabular"><span id="rentGrowthLabel">5</span>%</span>
+          </div>
+          <input type="range" id="rentGrowth" min="0" max="12" step="1" value="5" />
+        </label>
+      </div>
+    </div>
+
+    <div class="divider-row">
+      <label class="field">
+        <div class="field-top">
+          <span class="field-label">Maintenance / property tax</span>
+          <span class="field-suffix-live font-mono tabular"><span id="maintenancePercentLabel">1</span>% of value, per year</span>
+        </div>
+        <input type="range" id="maintenancePercent" min="0" max="3" step="0.1" value="1" />
+      </label>
+
+      <label class="field">
+        <div class="field-top">
+          <span class="field-label">Return if down payment were invested instead</span>
+          <span class="field-suffix-live font-mono tabular"><span id="investReturnLabel">7</span>% p.a.</span>
+        </div>
+        <input type="range" id="investReturn" min="0" max="15" step="0.5" value="7" />
+      </label>
+    </div>
+
+    <!-- Affordability card -->
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <div class="emi-label">Monthly EMI</div>
+          <div class="emi-value font-display tabular" id="emiValue">₹0</div>
+        </div>
+        <div class="status-badge" id="statusBadge">
+          <div class="label font-mono" id="statusLabel">—</div>
+          <div class="ratio font-mono tabular" id="statusRatio">0% of income</div>
+        </div>
+      </div>
+      <p class="status-note" id="statusNote"></p>
+
+      <div class="bar-labels">
+        <span id="principalLabel">Principal ₹0</span>
+        <span id="interestLabel">Interest ₹0</span>
+      </div>
+      <div class="stack-bar">
+        <div id="principalBar" style="background: var(--paper);"></div>
+        <div id="interestBar" style="background: var(--stamp-rust);"></div>
+      </div>
+      <div class="total-paid-line">Total paid over tenure: <span id="totalPaidLabel" class="tabular">₹0</span></div>
+    </div>
+
+    <!-- Breakeven card -->
+    <div class="card">
+      <div class="breakeven-top">
+        <h3 class="font-display" style="font-size:20px; margin:0;">The breakeven line</h3>
+        <span class="breakeven-status font-mono" id="breakevenStatus">—</span>
+      </div>
+      <p class="breakeven-hint">Whichever bar is shorter in a given year is the cheaper path up to that point.</p>
+
+      <div class="chart-track" id="chartTrack"></div>
+      <div class="chart-axis" id="chartAxis"></div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <span class="legend-swatch" style="background: rgba(184,84,47,0.7);"></span>
+          <span style="color: var(--graphite-soft);">Rent, net of invested down payment</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-swatch" style="background: rgba(47,111,98,0.7);"></span>
+          <span style="color: var(--graphite-soft);">Buy, cumulative cash out</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary card -->
+    <div class="card">
+      <h3 class="font-display" style="font-size:18px; margin:0 0 12px;">
+        At the end of <span id="tenureSummaryLabel">20</span> years
+      </h3>
+      <div class="summary-grid">
+        <div>
+          <div class="stat-label">Total spent buying</div>
+          <div class="stat-value tabular" id="totalBuyLabel">—</div>
+        </div>
+        <div>
+          <div class="stat-label">Renting, net of investment</div>
+          <div class="stat-value tabular" id="totalRentLabel">—</div>
+        </div>
+        <div>
+          <div class="stat-label">Difference</div>
+          <div class="stat-value tabular" id="diffLabel">—</div>
+        </div>
+      </div>
+      <p class="closing-note">
+        This is a cash-cost comparison — it doesn't assume any particular property
+        price appreciation, since that's the least predictable number in this whole
+        sheet. If you expect meaningful appreciation where you're buying, weigh that
+        in separately.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built by <span class="author-name">Suryansh Sharma</span> — <a href="mailto:suryansharma00@gmail.com">suryansharma00@gmail.com</a></span>
+    <a href="https://digitalheroesco.com" target="_blank" rel="noreferrer">digitalheroesco.com</a>
+  </div>
+</footer>
+
+<script>
+  // ---------- Core financial logic ----------
+  // (Same math as a standard reducing-balance EMI calculation.)
+
+  function calculateEMI(principal, annualRatePercent, years) {
+    const r = annualRatePercent / 12 / 100;
+    const n = years * 12;
+    if (r === 0) return principal / n;
+    return (principal * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  }
+
+  function buildAmortizationSchedule(principal, annualRatePercent, years) {
+    const r = annualRatePercent / 12 / 100;
+    const n = years * 12;
+    const emi = calculateEMI(principal, annualRatePercent, years);
+
+    let balance = principal;
+    let cumulativeInterest = 0;
+    let cumulativePrincipal = 0;
+    const monthly = [];
+
+    for (let m = 1; m <= n; m++) {
+      const interestPortion = balance * r;
+      const principalPortion = emi - interestPortion;
+      balance = Math.max(0, balance - principalPortion);
+      cumulativeInterest += interestPortion;
+      cumulativePrincipal += principalPortion;
+      monthly.push({
+        month: m,
+        interestPortion,
+        principalPortion,
+        balance,
+        cumulativeInterest,
+        cumulativePrincipal,
+      });
+    }
+
+    return { emi, monthly };
+  }
+
+  function buildYearlyComparison(opts) {
+    const {
+      propertyValue, downPayment, loanAmount, interestRate, tenureYears,
+      monthlyRent, rentGrowthPercent, maintenancePercent, investReturnPercent,
+    } = opts;
+
+    const { monthly } = buildAmortizationSchedule(loanAmount, interestRate, tenureYears);
+    const years = [];
+
+    let investedDownPayment = downPayment;
+    let cumulativeBuyCash = downPayment;
+    let cumulativeRentCash = 0;
+    let currentRent = monthlyRent;
+
+    for (let y = 1; y <= tenureYears; y++) {
+      const monthsThisYear = monthly.slice((y - 1) * 12, y * 12);
+      const emiPaidThisYear = monthsThisYear.reduce((s, m) => s + m.principalPortion + m.interestPortion, 0);
+      const maintenanceThisYear = propertyValue * (maintenancePercent / 100);
+
+      const buyCashThisYear = emiPaidThisYear + maintenanceThisYear;
+      const rentCashThisYear = currentRent * 12;
+
+      cumulativeBuyCash += buyCashThisYear;
+      cumulativeRentCash += rentCashThisYear;
+
+      investedDownPayment *= 1 + investReturnPercent / 100;
+
+      const rentSideEffectiveCost = Math.max(0, cumulativeRentCash - (investedDownPayment - downPayment));
+
+      years.push({
+        year: y,
+        cumulativeBuyCash,
+        cumulativeRentCash,
+        rentSideEffectiveCost,
+      });
+
+      currentRent *= 1 + rentGrowthPercent / 100;
+    }
+
+    return years;
+  }
+
+  function findBreakevenYear(yearly) {
+    for (const row of yearly) {
+      if (row.cumulativeBuyCash <= row.rentSideEffectiveCost) return row.year;
+    }
+    return null;
+  }
+
+  function affordabilityStatus(ratio) {
+    if (ratio <= 0.3) return "comfortable";
+    if (ratio <= 0.4) return "manageable";
+    return "stretched";
+  }
+
+  function formatINR(value) {
+    if (!isFinite(value)) return "—";
+    return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value);
+  }
+
+  function formatINRCompact(value) {
+    if (!isFinite(value)) return "—";
+    const abs = Math.abs(value);
+    if (abs >= 1e7) return `₹${(value / 1e7).toFixed(2)} Cr`;
+    if (abs >= 1e5) return `₹${(value / 1e5).toFixed(2)} L`;
+    return formatINR(value);
+  }
+
+  function formatIndianNumber(n) {
+    if (n === "" || n === null || n === undefined || isNaN(n)) return "";
+    return new Intl.NumberFormat("en-IN").format(n);
+  }
+
+  function parseMoneyInput(str) {
+    const raw = String(str).replace(/[^0-9.]/g, "");
+    return raw === "" ? 0 : Number(raw);
+  }
+
+  const STATUS_COPY = {
+    comfortable: {
+      label: "COMFORTABLE",
+      note: "This EMI sits at a safe share of income. There's room to absorb a rate hike.",
+      color: "var(--stamp-green)",
+    },
+    manageable: {
+      label: "MANAGEABLE",
+      note: "Workable, but a rate increase or income dip would feel tight. Keep a buffer.",
+      color: "var(--gold)",
+    },
+    stretched: {
+      label: "STRETCHED",
+      note: "This EMI is a large share of income. Consider a smaller loan or longer tenure.",
+      color: "var(--stamp-rust)",
+    },
+  };
+
+  // ---------- Wire up inputs ----------
+
+  const moneyInputs = ["propertyValue", "monthlyIncome", "existingEMIs", "monthlyRent"];
+  const sliderInputs = [
+    ["downPaymentPercent", "downPaymentPercentLabel"],
+    ["interestRate", "interestRateLabel"],
+    ["tenureYears", "tenureYearsLabel"],
+    ["rentGrowth", "rentGrowthLabel"],
+    ["maintenancePercent", "maintenancePercentLabel"],
+    ["investReturn", "investReturnLabel"],
+  ];
+
+  function getMoneyValue(id) {
+    return parseMoneyInput(document.getElementById(id).value);
+  }
+  function getSliderValue(id) {
+    return Number(document.getElementById(id).value);
+  }
+
+  function recalculate() {
+    const propertyValue = getMoneyValue("propertyValue");
+    const downPaymentPercent = getSliderValue("downPaymentPercent");
+    const interestRate = getSliderValue("interestRate");
+    const tenureYears = getSliderValue("tenureYears");
+    const monthlyIncome = getMoneyValue("monthlyIncome");
+    const existingEMIs = getMoneyValue("existingEMIs");
+    const monthlyRent = getMoneyValue("monthlyRent");
+    const rentGrowth = getSliderValue("rentGrowth");
+    const maintenancePercent = getSliderValue("maintenancePercent");
+    const investReturn = getSliderValue("investReturn");
+
+    const downPayment = propertyValue * (downPaymentPercent / 100);
+    const loanAmount = propertyValue - downPayment;
+
+    const emi = calculateEMI(loanAmount, interestRate, tenureYears);
+    const { monthly } = buildAmortizationSchedule(loanAmount, interestRate, tenureYears);
+    const totalInterest = monthly.length ? monthly[monthly.length - 1].cumulativeInterest : 0;
+    const totalPaid = loanAmount + totalInterest;
+
+    const ratio = monthlyIncome > 0 ? (emi + existingEMIs) / monthlyIncome : 0;
+    const status = affordabilityStatus(ratio);
+    const copy = STATUS_COPY[status];
+
+    // EMI card
+    document.getElementById("emiValue").textContent = formatINR(emi);
+    const badge = document.getElementById("statusBadge");
+    badge.style.borderColor = copy.color;
+    document.getElementById("statusLabel").textContent = copy.label;
+    document.getElementById("statusLabel").style.color = copy.color;
+    document.getElementById("statusRatio").textContent = `${(ratio * 100).toFixed(0)}% of income`;
+    document.getElementById("statusRatio").style.color = copy.color;
+    document.getElementById("statusNote").textContent = copy.note;
+
+    const principalShare = totalPaid > 0 ? (loanAmount / totalPaid) * 100 : 0;
+    document.getElementById("principalBar").style.width = `${principalShare}%`;
+    document.getElementById("interestBar").style.width = `${100 - principalShare}%`;
+    document.getElementById("principalLabel").textContent = `Principal ${formatINR(loanAmount)}`;
+    document.getElementById("interestLabel").textContent = `Interest ${formatINR(totalInterest)}`;
+    document.getElementById("totalPaidLabel").textContent = formatINR(totalPaid);
+
+    // Yearly comparison + breakeven
+    const yearly = buildYearlyComparison({
+      propertyValue, downPayment, loanAmount, interestRate, tenureYears,
+      monthlyRent, rentGrowthPercent: rentGrowth, maintenancePercent, investReturnPercent: investReturn,
+    });
+    const breakevenYear = findBreakevenYear(yearly);
+
+    const statusEl = document.getElementById("breakevenStatus");
+    if (breakevenYear) {
+      statusEl.textContent = `BUYING WINS FROM YEAR ${breakevenYear}`;
+      statusEl.style.color = "var(--stamp-green)";
+      statusEl.style.borderColor = "var(--stamp-green)";
+    } else {
+      statusEl.textContent = "RENT STAYS CHEAPER THROUGHOUT";
+      statusEl.style.color = "var(--stamp-rust)";
+      statusEl.style.borderColor = "var(--stamp-rust)";
+    }
+
+    const maxCost = Math.max(...yearly.map(y => Math.max(y.cumulativeBuyCash, y.rentSideEffectiveCost)), 1);
+    const track = document.getElementById("chartTrack");
+    const axis = document.getElementById("chartAxis");
+    track.innerHTML = "";
+    axis.innerHTML = "";
+
+    yearly.forEach(row => {
+      const col = document.createElement("div");
+      col.className = "chart-col";
+
+      const rentBar = document.createElement("div");
+      rentBar.className = "bar rent";
+      rentBar.style.height = `${(row.rentSideEffectiveCost / maxCost) * 100}%`;
+      rentBar.title = `Rent (effective): ${formatINRCompact(row.rentSideEffectiveCost)}`;
+
+      const buyBar = document.createElement("div");
+      buyBar.className = "bar buy" + (row.year === breakevenYear ? " breakeven" : "");
+      buyBar.style.height = `${(row.cumulativeBuyCash / maxCost) * 100}%`;
+      buyBar.title = `Buy (cumulative): ${formatINRCompact(row.cumulativeBuyCash)}`;
+
+      col.appendChild(rentBar);
+      col.appendChild(buyBar);
+
+      if (row.year === breakevenYear) {
+        const star = document.createElement("div");
+        star.className = "breakeven-star";
+        star.textContent = "★ HERE";
+        col.appendChild(star);
+      }
+
+      track.appendChild(col);
+
+      const axisLabel = document.createElement("span");
+      if (row.year % 5 === 0 || row.year === 1 || row.year === tenureYears) {
+        axisLabel.textContent = `Y${row.year}`;
+      }
+      axis.appendChild(axisLabel);
+    });
+
+    // Summary card
+    const finalRow = yearly[yearly.length - 1];
+    document.getElementById("tenureSummaryLabel").textContent = tenureYears;
+    document.getElementById("totalBuyLabel").textContent = formatINRCompact(finalRow.cumulativeBuyCash);
+    document.getElementById("totalRentLabel").textContent = formatINRCompact(finalRow.rentSideEffectiveCost);
+
+    const diff = Math.abs(finalRow.cumulativeBuyCash - finalRow.rentSideEffectiveCost);
+    const buyWins = finalRow.cumulativeBuyCash < finalRow.rentSideEffectiveCost;
+    const diffLabel = document.getElementById("diffLabel");
+    diffLabel.textContent = `${formatINRCompact(diff)} saved by ${buyWins ? "buying" : "renting"}`;
+    diffLabel.style.color = buyWins ? "var(--stamp-green)" : "var(--stamp-rust)";
+  }
+
+  // Money inputs: format with commas, parse on change
+  moneyInputs.forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("focus", () => {
+      el.value = parseMoneyInput(el.value) || "";
+    });
+    el.addEventListener("blur", () => {
+      const val = parseMoneyInput(el.value);
+      el.value = formatIndianNumber(val);
+      recalculate();
+    });
+    el.addEventListener("input", recalculate);
+  });
+
+  // Slider inputs: update live label, recalc
+  sliderInputs.forEach(([id, labelId]) => {
+    const el = document.getElementById(id);
+    const label = document.getElementById(labelId);
+    el.addEventListener("input", () => {
+      label.textContent = el.value;
+      recalculate();
+    });
+  });
+
+  // Initial render
+  recalculate();
+</script>
+
+</body>
+</html>
